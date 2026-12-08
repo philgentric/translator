@@ -1,19 +1,24 @@
+# Translator Module
 
-# translator #
+This module provides LLM-based translation functionality using LangChain4j with Ollama.
 
- Use LLM to translate resource bundles (java i18n)
+## API Versions
 
-In java, a standard way to implement 
-internationalization is to leverage the Locale class,
-and the Properties KV-store with its simple file format.
+The translator module maintains compatibility between different LangChain4j versions:
 
-Assuming you have implemented it with one bundle file
-e.g. MessagesBundle_en_US.properties, this translator enables to
-call a LLM via langchain4j and translate your UI into many languages,
-creating one new resource bundle file per language.
+- **Ollama1.java**: Uses modern LangChain4j 1.10.0+ API
+- **Ollama.java**: Contains legacy LangChain4j 0.36.2 API for backward compatibility
 
-It uses ollama only, but leveraging langchain4j, you should be able to use many other LLMs ...
+## Usage
 
-Note that it works in incremental mode so you can kill it and restart another day
-which is super useful since when executing the LLM on a small machine
-the process may be quite slow.
+The main translator class uses the new API by default (USE_NEW_API = true in Ollama1.java).
+
+To switch to legacy API:
+1. Set `USE_NEW_API = false` in `Ollama1.java`
+2. The system will fall back to the older LangChain4j 0.36.2 API
+
+## Dependencies
+
+- LangChain4j 0.36.2 (legacy) or 1.10.0+ (modern)
+- Ollama backend server
+- Jackson for JSON parsing

@@ -65,9 +65,12 @@ public class Translator
         register(Locale.of("br", "FR"), locales);
         register(Locale.of("ko", "KR"), locales);
 
-        String model_name = "granite4.1:3b";
+        String model_name = "qwen3.6:35b-a3b";//translategemma";//""granite4.1:3b";
 
-        ChatLanguageModel model = Ollama.get_model(model_name);
+        // Using modern LangChain4j API (1.10.0+) via Ollama class
+        ChatLanguageModel model = Ollama1.get_model(model_name);
+
+        System.out.println("\nLLM MODEL: " + model_name + "\n");
 
         for (Locale locale : locales)
         {
@@ -180,7 +183,7 @@ public class Translator
 
             prompt +=
                     "It is imperative that you format your output as JSON with 3 items: " +
-                            "1. 'input' to repeat the input string" +
+                            "1. 'input' to repeat the string to be translated" +
                             "2. 'translation' with the translation" +
                             "3. 'explanation' with your comments, if any, exclusively in english.\n" +
                             "###### begin example when translating from english to italian ######\n" +
@@ -207,7 +210,7 @@ public class Translator
             return;
         }
         //System.out.println("\n\n"+prompt+ " ==> " +answer+"\n\n");
-        System.out.println(kv.value()+ " translated ==> ->" +answer+ "<-");
+        System.out.println("kv="+kv.value()+ "\nRaw LLM output ==> ->" +answer+ "<-");
 
         answer = remove_think(answer);
         answer = remove_triple_backtick(answer);
@@ -257,10 +260,10 @@ public class Translator
         int kk = answer.indexOf(JSON);
         if ( kk >= 0)
         {
-            if ( dbg) System.out.println("index of json="+kk);
+            //if ( dbg) System.out.println("index of json="+kk);
             return answer.substring(kk+JSON.length());
         }
-        if ( dbg) System.out.println("warning: no 'json' keyword (normally OK)");
+        if ( dbg) System.out.println("warning: no 'json' keyword");
 
         return answer;
     }
